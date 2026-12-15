@@ -2,6 +2,7 @@
 import paint as PT
 import art_s4 as A
 import art_dex as X
+import aeon_levels as AL
 
 NAME = "FROSTBITE MOON"
 
@@ -13,9 +14,9 @@ def build(sb):
     orbit = PT.stars_canvas(160, 8 * 32, seed=401)
     orbit.pal[orbit.col > 0] = 7
     sb.section('orbit0', orbit, base)
-    sb.section('plain0', A.moon_canvas(8 * 128, 402, domes=0.15, lakes=0.25, cracks=0.4), base)
-    sb.section('mines0', A.moon_canvas(8 * 96, 403, domes=0.55, lakes=0.1, cracks=0.2), base)
-    sb.section('rift0', A.moon_canvas(8 * 120, 404, domes=0.05, lakes=0.35, cracks=0.8, ridges=0.9), base)
+    sb.section('plain0', AL.m4_ground(8 * 128, 402, 0.15, 0.25, 0.4, 0.6), base)
+    sb.section('mines0', AL.m4_ground(8 * 96, 403, 0.55, 0.1, 0.2, 0.6, city=True), base)
+    sb.section('rift0', AL.m4_ground(8 * 120, 404, 0.05, 0.35, 0.8, 0.9), base)
     sb.section('approach0', PT.stars_canvas(160, 8 * 40, seed=405, density=0.006), base)
     wv = X.wendigo_boss()
     sb.boss_image(wv[0][1], wv, lair, stars_seed=406)

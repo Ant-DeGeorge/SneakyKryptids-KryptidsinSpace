@@ -3,23 +3,21 @@ import paint as PT
 import art_s3 as A
 import sprites as S
 import art_dex as X
+import aeon_levels as AL
 
 NAME = "BARRENS BELT"
 
 def build(sb):
-    base = sb.slots({0: 'SPACE3', 1: 'FOG', 2: 'ROCK', 3: 'PINE', 6: 'CABIN', 7: 'WISPBG'})
-    lair = sb.slots({0: 'SPACE3', 1: 'FOG', 2: 'ROCK', 3: 'PINE', 6: 'JD0', 7: 'JD1'})
+    base = sb.slots({0: 'SPACE3', 1: 'FOREST3', 2: 'ROCK', 3: 'PINE', 6: 'CABIN', 7: 'WISPBG'})
+    lair = sb.slots({0: 'SPACE3', 1: 'FOREST3', 2: 'ROCK', 3: 'PINE', 6: 'JD0', 7: 'JD1'})
     sb.lib.add('JD0HIT'); sb.lib.add('VOID3')
 
-    sb.section('edge0', A.barrens_canvas(8 * 48, seed=301, density=0.5), base)
-    sb.section('forest0', A.barrens_canvas(8 * 136, seed=302, density=1.0), base)
-    sb.section('cabins0', A.barrens_canvas(8 * 96, seed=303, cabins=True, density=0.9), base)
-    bog = A.barrens_canvas(8 * 120, seed=304, density=0.6)
-    fogs = [A.fog_stamp(64, 48, 40), A.fog_stamp(56, 40, 41)]
-    for k in range(6):
-        PT.stamp_mask(bog, fogs[k % 2], [16, 88, 40, 96, 8, 64][k], 40 + k * 152)
-    sb.section('bog0', bog, base)
-    sb.section('approach0', PT.stars_canvas(160, 8 * 40, seed=305, density=0.006), base)
+    # Dec 2026 redraw: dense terrain under every section (tools/aeon_levels.py)
+    sb.section('edge0', AL.m3_islands(8 * 48, 301, density=0.5), base)
+    sb.section('forest0', AL.m3_islands(8 * 136, 302, density=1.0), base)
+    sb.section('cabins0', AL.m3_islands(8 * 96, 303, cabins=True, density=0.9), base)
+    sb.section('bog0', AL.m3_islands(8 * 120, 304, density=0.6), base)
+    sb.section('approach0', AL.m3_approach(8 * 40), base)
     jd = X.jersey_devil_boss()
     jd[3] = ('fire', jd[3][1])
     sb.boss_image(jd[0][1], jd, lair, stars_seed=306)

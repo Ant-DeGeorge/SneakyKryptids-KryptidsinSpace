@@ -73,8 +73,8 @@ extern const uint8_t common_tiles[];  // bank 2, 1056
 #define S1_ST_GUN 32
 #define S1_ST_TENT_SEG 48
 #define S1_ST_TENT_TIP 50
-extern const uint8_t s1_scen0[];  // bank 12, 3040
-extern const uint8_t s1_scen1[];  // bank 12, 208
+extern const uint8_t s1_scen0[];  // bank 12, 2816
+extern const uint8_t s1_scen1[];  // bank 12, 1
 extern const uint8_t s1_spr[];  // bank 12, 832
 extern const uint16_t s1_objpal[];  // bank 12, 16
 extern const uint8_t s1_initbp[];  // bank 12, 8
@@ -109,7 +109,7 @@ extern const uint8_t s1_rows1[];  // bank 5, 7400
 #define S2_ST_CLOUD_B 20
 #define S2_ST_MOTHMAN 24
 extern const uint8_t s2_scen0[];  // bank 13, 3040
-extern const uint8_t s2_scen1[];  // bank 13, 1008
+extern const uint8_t s2_scen1[];  // bank 13, 720
 extern const uint8_t s2_spr[];  // bank 13, 640
 extern const uint16_t s2_objpal[];  // bank 13, 16
 extern const uint8_t s2_initbp[];  // bank 13, 8
@@ -144,7 +144,7 @@ extern const uint8_t s2_rows1[];  // bank 16, 1320
 #define S3_ST_TAIL_SEG 40
 #define S3_ST_TAIL_TIP 42
 extern const uint8_t s3_scen0[];  // bank 14, 3040
-extern const uint8_t s3_scen1[];  // bank 14, 336
+extern const uint8_t s3_scen1[];  // bank 14, 1200
 extern const uint8_t s3_spr[];  // bank 14, 704
 extern const uint16_t s3_objpal[];  // bank 14, 16
 extern const uint8_t s3_initbp[];  // bank 14, 8
@@ -177,8 +177,8 @@ extern const uint8_t s3_rows1[];  // bank 18, 1960
 #define S4_ST_CLAW_SEG 22
 #define S4_ST_CLAW_TIP 24
 #define S4_ST_BEAST 26
-extern const uint8_t s4_scen0[];  // bank 20, 3040
-extern const uint8_t s4_scen1[];  // bank 20, 1648
+extern const uint8_t s4_scen0[];  // bank 20, 2192
+extern const uint8_t s4_scen1[];  // bank 20, 1
 extern const uint8_t s4_spr[];  // bank 20, 672
 extern const uint16_t s4_objpal[];  // bank 20, 16
 extern const uint8_t s4_initbp[];  // bank 20, 8
@@ -208,17 +208,14 @@ extern const uint16_t bg_pal_lib[];  // bank 2, 172
 #define BP_TEXT 0
 #define BP_HUD 1
 #define BP_SPACE 2
-#define BP_NEBULA 3
 #define BP_METAL 4
 #define BP_LIGHTS 5
-#define BP_ICE 6
 #define BP_RUST 7
 #define BP_K0 8
 #define BP_K1 9
 #define BP_TENT 10
 #define BP_K0HIT 11
 #define BP_SPACE2 12
-#define BP_NEB2 13
 #define BP_CLOUD 14
 #define BP_BEACON 15
 #define BP_ZAP 16
@@ -229,7 +226,6 @@ extern const uint16_t bg_pal_lib[];  // bank 2, 172
 #define BP_ZAPF 21
 #define BP_TB0HIT 22
 #define BP_SPACE3 23
-#define BP_FOG 24
 #define BP_ROCK 25
 #define BP_PINE 26
 #define BP_CABIN 27
@@ -381,3 +377,8 @@ extern const uint16_t logo_pal[];  // bank 6, 4
 #define BANK_A2 2
 #define BANK_A3 3
 #endif
+
+#define BP_GAS1 3
+#define BP_ICEF 6
+#define BP_GAS2 13
+#define BP_FOREST3 24

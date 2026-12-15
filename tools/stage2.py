@@ -2,22 +2,21 @@
 import paint as PT
 import art_s2 as A
 import art_dex as X
+import aeon_levels as AL
 
 NAME = "STORMWALL NEBULA"
 
 def build(sb):
-    base = sb.slots({0: 'SPACE2', 1: 'NEB2', 2: 'CLOUD', 3: 'BEACON', 6: 'ZAP', 7: 'PYLON'})
-    lair = sb.slots({0: 'SPACE2', 1: 'NEB2', 2: 'CLOUD', 3: 'BEACON', 6: 'TB0', 7: 'TB1'})
+    base = sb.slots({0: 'SPACE2', 1: 'GAS2', 2: 'CLOUD', 3: 'BEACON', 6: 'ZAP', 7: 'PYLON'})
+    lair = sb.slots({0: 'SPACE2', 1: 'GAS2', 2: 'CLOUD', 3: 'BEACON', 6: 'TB0', 7: 'TB1'})
     sb.lib.add('CLOUDF'); sb.lib.add('ZAPF'); sb.lib.add('TB0HIT')
 
-    calm = PT.stars_canvas(160, 8 * 40, seed=201)
-    PT.stamp_mask(calm, A.soften(PT.nebula_stamp(64, 48, 23)), 24, 64)
-    PT.stamp_mask(calm, A.soften(PT.nebula_stamp(48, 40, 24)), 96, 200)
-    sb.section('open0', calm, base)
-    sb.section('storm0', A.storm_canvas(8 * 128, seed=202, density=0.8, lit_frac=0.2), base)
-    sb.section('relay0', A.storm_canvas(8 * 96, seed=203, density=0.5, lit_frac=0.2, pylons=True), base)
-    sb.section('eye0', A.storm_canvas(8 * 120, seed=204, density=1.0, lit_frac=0.5), base)
-    sb.section('approach0', PT.stars_canvas(160, 8 * 40, seed=205, density=0.006), base)
+    # Dec 2026 redraw: dense terrain under every section (tools/aeon_levels.py)
+    sb.section('open0', AL.m2_open(8 * 40), base)
+    sb.section('storm0', AL.m2_storm(8 * 128, 202, 0.8, 0.2), base)
+    sb.section('relay0', AL.m2_storm(8 * 96, 203, 0.5, 0.2, pylons=True), base)
+    sb.section('eye0', AL.m2_storm(8 * 120, 204, 1.0, 0.5), base)
+    sb.section('approach0', AL.m2_approach(8 * 40), base)
     tb = A.thunderbird
     sb.boss_image(tb('open', 'shut'),
                   [('open', tb('open', 'shut')), ('angry', tb('angry', 'shut')), ('closed', tb('closed', 'shut')),

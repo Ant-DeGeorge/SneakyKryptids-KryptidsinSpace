@@ -2,30 +2,24 @@
 import paint as PT
 import sprites as S
 import art_dex as X
+import aeon_levels as AL
 
 NAME = "RIMEVEIL LANE"
 
 def build(sb):
-    base = sb.slots({0: 'SPACE', 1: 'NEBULA', 2: 'METAL', 3: 'LIGHTS', 6: 'ICE', 7: 'RUST'})
+    base = sb.slots({0: 'SPACE', 1: 'GAS1', 2: 'METAL', 3: 'LIGHTS', 6: 'ICEF', 7: 'RUST'})
     wreck = dict(base); wreck[6] = 'TENT'
-    lair = sb.slots({0: 'SPACE', 1: 'NEBULA', 2: 'METAL', 3: 'LIGHTS', 6: 'K0', 7: 'K1'})
+    lair = sb.slots({0: 'SPACE', 1: 'GAS1', 2: 'METAL', 3: 'LIGHTS', 6: 'K0', 7: 'K1'})
     sb.slots(wreck)
 
-    cvA = PT.station_canvas(8 * 56, seed=11)
-    PT.launch_bay(cvA)
-    PT.stamp_mask(cvA, PT.nebula_stamp(72, 48, 10), 48, 24)
-    sb.section('station0', cvA, base)
-
-    cvB = PT.stars_canvas(160, 8 * 128, seed=41)
-    nebs = [PT.nebula_stamp(72, 48, 10), PT.nebula_stamp(56, 40, 12)]
-    for i, (x, y) in enumerate([(8, 880), (96, 680), (16, 480), (80, 280), (24, 64)]):
-        PT.stamp_mask(cvB, nebs[i % 2], x, y)
-    sb.section('open0', cvB, base)
-    sb.section('ice0', PT.ice_canvas(8 * 136, seed=21), base)
-    sb.section('gap1', PT.stars_canvas(160, 8 * 24, seed=51), base)
-    sb.section('convoy0', PT.convoy_canvas(8 * 56, seed=81), wreck)
-    sb.section('wreck0', PT.wreck_canvas(8 * 136, seed=31), wreck)
-    sb.section('approach0', PT.stars_canvas(160, 8 * 40, seed=61, density=0.006), base)
+    # Dec 2026 redraw: dense terrain under every section (tools/aeon_levels.py)
+    sb.section('station0', AL.m1_station(8 * 56), base)
+    sb.section('open0', AL.m1_open(8 * 128), base)
+    sb.section('ice0', AL.m1_ice(8 * 136), base)
+    sb.section('gap1', AL.m1_gap(8 * 24), base)
+    sb.section('convoy0', AL.m1_convoy(8 * 56), wreck)
+    sb.section('wreck0', AL.m1_wreck(8 * 136), wreck)
+    sb.section('approach0', AL.m1_approach(8 * 40), base)
     sb.boss_image(PT.kraken('open', 'shut'),
                   [('open', PT.kraken('open', 'shut')), ('angry', PT.kraken('angry', 'shut')),
                    ('closed', PT.kraken('closed', 'shut')), ('spit', PT.kraken('angry', 'open'))],
